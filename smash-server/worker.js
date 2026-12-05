@@ -28,7 +28,7 @@ export class Room{constructor(s,env){this.env=env;this.S=new Map();this.owner=nu
     this.S.set(id,w);if(!this.owner)this.owner=id;
     w.send(JSON.stringify({t:'init',you:id,owner:this.owner,bot:this.bot}));report();
     w.addEventListener('message',e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
-      if(m.t==='s')this.bc({...m,id},id);
+      if(m.t==='s'||m.t==='e')this.bc({...m,id},id);
       else if(m.t==='h'){const to=this.S.get(m.to==='bot'?this.owner:m.to);if(to)to.send(JSON.stringify({t:'h',from:m.fb?'bot':id,to:m.to,a:m.a,pw:m.pw}))}
       else if(m.t==='bot'&&id===this.owner){this.bot={on:m.on?1:0,c:m.c|0};this.bc({t:'bot',...this.bot})}});
     const gone=()=>{if(!this.S.delete(id))return;if(this.owner===id){this.owner=[...this.S.keys()][0]||null;if(!this.owner)this.bot={on:0,c:-1}}
